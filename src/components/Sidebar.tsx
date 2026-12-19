@@ -525,18 +525,20 @@ export default function Sidebar({
 
           {/* Top Actions: + New Chat & Studio */}
           <div className="mt-4 flex flex-col gap-3 shrink-0">
-            <button
-              onClick={() => {
-                if (onNewChat) {
-                  onNewChat();
-                } else {
-                  navigate("/chat", { state: { newChat: true } });
-                }
-              }}
-              className="block w-full rounded-input bg-primary py-2.5 text-center text-sm font-semibold text-background shadow-[0_0_16px_rgba(var(--color-primary),0.2)] transition-colors hover:bg-primaryHover"
-            >
-              + New Chat
-            </button>
+            {isAuthenticated && (
+              <button
+                onClick={() => {
+                  if (onNewChat) {
+                    onNewChat();
+                  } else {
+                    navigate("/chat", { state: { newChat: true } });
+                  }
+                }}
+                className="block w-full rounded-input bg-primary py-2.5 text-center text-sm font-semibold text-background shadow-[0_0_16px_rgba(var(--color-primary),0.2)] transition-colors hover:bg-primaryHover"
+              >
+                + New Chat
+              </button>
+            )}
 
             {isAuthenticated && (
               <Link

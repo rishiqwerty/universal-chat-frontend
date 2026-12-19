@@ -299,6 +299,9 @@ export class WorkerManager {
             temperature: options.temperature,
             topP: options.topP,
             maxTokens: options.maxTokens,
+            frequencyPenalty: options.frequencyPenalty,
+            presencePenalty: options.presencePenalty,
+            repetitionPenalty: options.repetitionPenalty,
           }
         : undefined,
     });
