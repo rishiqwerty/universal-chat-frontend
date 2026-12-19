@@ -158,10 +158,12 @@ export class LocalRuntimeImpl implements LocalRuntime {
       throw new Error("No local model is loaded. Select and load a downloaded model first.");
     }
     const manifest = this.registry.getModel(loadedId);
-    const maxTokens = options?.maxTokens ?? manifest?.defaultMaxTokens ?? 512;
+    const caps = await this.getCapabilities();
+    const defaultMaxTokens = manifest?.defaultMaxTokens ?? 512;
+    const maxTokens = options?.maxTokens ?? (caps.isMobile ? Math.min(defaultMaxTokens, 256) : defaultMaxTokens);
 
-    // Trim context to safe window for the model (keeping system prompt if present)
-    const maxMessages = 16;
+    // Trim context to a safe window for the device (smaller on mobile to reduce KV-cache stalls)
+    const maxMessages = caps.isMobile ? 8 : 16;
     const trimmed =
       messages.length > maxMessages
         ? [

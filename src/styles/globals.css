@@ -35,6 +35,14 @@
     animation: flame-glow 5s ease-in-out infinite;
   }
 
+  /* Avoid competing with WebGPU on mobile devices or when reduced motion is requested */
+  @media (max-width: 768px), (prefers-reduced-motion: reduce) {
+    .ondevice-flame-glow {
+      animation: none;
+      opacity: 0.45;
+    }
+  }
+
   html {
     @apply antialiased font-sans;
   }
