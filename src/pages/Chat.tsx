@@ -85,6 +85,8 @@ export default function Chat() {
   const [showUpgradeFlyer, setShowUpgradeFlyer] = useState(false);
   const [showMcpNotification, setShowMcpNotification] = useState(false);
   const [showLocalAiBanner, setShowLocalAiBanner] = useState(false);
+  const [localStallWarning, setLocalStallWarning] = useState<"long" | "loop" | null>(null);
+  const dismissedStallRef = useRef(false);
   const [localMetrics, setLocalMetrics] = useState<{
     tokensPerSec: number | null;
     tokenCount: number;
@@ -603,17 +605,24 @@ export default function Chat() {
         const startedAt = performance.now();
         let accumulated = "";
         let streamedChunks = 0;
+        let lastFlushAt = 0;
+        dismissedStallRef.current = false;
+        setLocalStallWarning(null);
         let lastUsage: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number } | undefined;
 
-        for await (const chunk of executor.execute(contextMessages, { signal: controller.signal })) {
-          if (controller.signal.aborted) break;
-          if (chunk.text) {
-            accumulated += chunk.text;
-            streamedChunks += 1;
+        const hasRepetitionLoop = (text: string): boolean => {
+          if (text.length < 120) return false;
+          const tail = text.slice(-240);
+          for (const len of [20, 30, 40, 60]) {
+            const phrase = tail.slice(-len).trim();
+            if (phrase.length < 12) continue;
+            const matches = tail.split(phrase).length - 1;
+            if (matches >= 3) return true;
           }
-          if (chunk.usage) {
-            lastUsage = chunk.usage;
-          }
+          return false;
+        };
+
+        const flushStreamState = () => {
           const elapsedSec = Math.max((performance.now() - startedAt) / 1000, 0.05);
           const completionTokens = lastUsage?.completion_tokens ?? streamedChunks;
           const totalTokens = lastUsage?.total_tokens ?? completionTokens;
@@ -636,7 +645,36 @@ export default function Chat() {
                 : msg
             )
           );
+        };
+
+        for await (const chunk of executor.execute(contextMessages, { signal: controller.signal })) {
+          if (controller.signal.aborted) break;
+          if (chunk.text) {
+            accumulated += chunk.text;
+            streamedChunks += 1;
+          }
+          if (chunk.usage) {
+            lastUsage = chunk.usage;
+          }
+          // Throttle UI updates (~80 ms) so mobile markdown/syntax highlighting doesn't freeze the thread
+          const now = performance.now();
+          if (now - lastFlushAt >= 80 || chunk.done) {
+            lastFlushAt = now;
+            flushStreamState();
+
+            if (!dismissedStallRef.current) {
+              if (hasRepetitionLoop(accumulated)) {
+                setLocalStallWarning("loop");
+              } else if (now - startedAt >= 30000) {
+                setLocalStallWarning("long");
+              }
+            }
+          }
         }
+        if (!controller.signal.aborted) {
+          flushStreamState();
+        }
+        setLocalStallWarning(null);
       } catch (e: any) {
         if (e?.name === "AbortError") return;
         setActiveMessages((m) => m.filter((msg) => msg.id !== assistantMsgId));
@@ -645,6 +683,7 @@ export default function Chat() {
         );
         setLastFailedText(text);
       } finally {
+        setLocalStallWarning(null);
         if (streamControllerRef.current === controller) {
           streamControllerRef.current = null;
           setPending(false);
@@ -1475,6 +1514,72 @@ export default function Chat() {
             localStorage.setItem("lastSeenUpgradeFlyer", Date.now().toString());
           }}
         />
+
+        {/* Local Generation Loop / Long-Run Warning Popup */}
+        <AnimatePresence>
+          {localStallWarning && pending && (
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-2rem)] max-w-md rounded-card border border-amber-500/40 bg-surface/95 p-4 shadow-2xl backdrop-blur-md"
+            >
+              <div className="flex items-start gap-3">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-input border border-amber-500/30 bg-amber-500/15 text-amber-400">
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                  </svg>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                    {localStallWarning === "loop"
+                      ? "Possible Repetition / Hallucination Detected"
+                      : "Generation Is Taking Longer Than Usual"}
+                  </h4>
+                  <p className="mt-1 text-[11px] leading-relaxed text-textSecondary">
+                    {localStallWarning === "loop"
+                      ? "This lightweight on-device model appears to be repeating itself. You can stop it now or switch to a stronger model."
+                      : "On-device models can slow down on complex prompts or mobile GPUs. Stop generation to keep your device responsive, or wait a bit longer."}
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLocalStallWarning(null);
+                        cancelActiveStream();
+                      }}
+                      className="rounded-input bg-amber-400 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-black hover:bg-amber-300 transition-colors"
+                    >
+                      Stop
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLocalStallWarning(null);
+                        cancelActiveStream();
+                        messageInputRef.current?.openPicker();
+                      }}
+                      className="rounded-input border border-border bg-elevated px-3 py-1 text-[11px] font-semibold text-textPrimary hover:bg-surface transition-colors"
+                    >
+                      Switch Model
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        dismissedStallRef.current = true;
+                        setLocalStallWarning(null);
+                      }}
+                      className="ml-auto text-[11px] font-semibold text-textMuted hover:text-textPrimary transition-colors"
+                    >
+                      Keep Waiting
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* On-Device AI Announcement Banner */}
         <AnimatePresence>
