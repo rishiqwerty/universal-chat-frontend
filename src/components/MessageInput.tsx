@@ -233,7 +233,7 @@ export default function MessageInput({
         },
         {
           provider: LOCAL_PROVIDER_ID,
-          display_name: "Local",
+          display_name: "On-Device",
           is_free: true,
           text_models: localModelsState.models.map((m) => m.manifest.id),
           status: "online" as const,
@@ -247,7 +247,7 @@ export default function MessageInput({
     if (!hasLocal) {
       merged.push({
         provider: LOCAL_PROVIDER_ID,
-        display_name: "Local",
+        display_name: "On-Device",
         is_free: true,
         text_models: localModelsState.models.map((m) => m.manifest.id),
         status: "online",
@@ -349,7 +349,7 @@ export default function MessageInput({
         </span>
         {isLocalProvider(selectedProvider) && (
           <span className="rounded bg-yellow-400/15 px-1 py-0.2 text-[8px] font-black uppercase tracking-wider text-yellow-400 border border-yellow-400/30 shrink-0">
-            LOCAL
+            ON-DEVICE
           </span>
         )}
         {!isTempMode && !isLocalProvider(selectedProvider) && isCurrentModelPremium && (
@@ -560,12 +560,16 @@ export default function MessageInput({
                               }`}
                             >
                               <div className="flex items-center gap-1 min-w-0 pr-1">
-                                <span className="truncate">{p.provider.charAt(0).toUpperCase() + p.provider.slice(1)}</span>
+                                <span className="truncate">
+                                  {isLocal
+                                    ? "On-Device"
+                                    : p.provider.charAt(0).toUpperCase() + p.provider.slice(1)}
+                                </span>
                                 {isLocal ? (
                                   <span className={`text-[7px] font-black uppercase px-1 py-0.2 rounded shrink-0 ${
                                     isSelected ? 'bg-background/20 text-background' : 'bg-yellow-400/10 text-yellow-400 border border-yellow-400/20'
                                   }`}>
-                                    LOCAL
+                                    PRIVATE
                                   </span>
                                 ) : isPrem ? (
                                   <span className={`text-[7px] font-black uppercase px-1 py-0.2 rounded shrink-0 ${

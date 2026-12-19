@@ -50,12 +50,14 @@ type WelcomeScreenProps = {
   isAuthenticated?: boolean;
   isTempMode?: boolean;
   onSelectPrompt?: (prompt: string) => void;
+  onTryLocalAi?: () => void;
 };
 
 export default function WelcomeScreen({
   isAuthenticated = false,
   isTempMode = false,
   onSelectPrompt,
+  onTryLocalAi,
 }: WelcomeScreenProps) {
   const navigate = useNavigate();
 
@@ -86,6 +88,18 @@ export default function WelcomeScreen({
       <p className="mt-1.5 text-center text-xs sm:text-sm text-textSecondary max-w-md leading-relaxed">
         {greeting}
       </p>
+
+      {/* Feature announcement pill for On-Device AI */}
+      <button
+        type="button"
+        onClick={() => onTryLocalAi?.()}
+        className="mt-3 inline-flex items-center gap-2 rounded-full border border-yellow-400/35 bg-yellow-400/10 px-3 py-1 text-[11px] font-semibold text-yellow-300 transition-colors hover:bg-yellow-400/15"
+      >
+        <span className="rounded bg-yellow-400 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-background">
+          New
+        </span>
+        <span>On-Device AI is live — run private models offline in your browser</span>
+      </button>
 
       {/* Clean, Subtle Prompt Suggestions */}
       {isGuestOrUnauth && (
