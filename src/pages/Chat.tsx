@@ -32,6 +32,8 @@ import PageTransition from "../components/PageTransition";
 import UpgradeFlyer from "../components/UpgradeFlyer";
 import { useDocumentSEO } from "../hooks/useDocumentSEO";
 import { useAuth } from "../context/AuthContext";
+import { getLocalRuntime, isLocalProvider, LocalChatExecutor } from "../features/local-ai/runtime";
+import type { RuntimeChatMessage } from "../features/local-ai/types/runtime";
 
 const initialMessages: ChatMessage[] = [];
 
@@ -518,6 +520,80 @@ export default function Chat() {
     setDraft("");
     setPending(true);
 
+    if (isLocalProvider(selectedProvider) && selectedModel) {
+      // Strictly on-device execution: NEVER create a cloud conversation, call cloud APIs, or sync messages.
+      const assistantMsgId = `a-local-${Date.now()}`;
+      const historySource = isTempMode ? tempMessages : messages;
+      const contextMessages: RuntimeChatMessage[] = [...historySource, userMsg].map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
+
+      const setActiveMessages = isTempMode ? setTempMessages : setMessages;
+      setActiveMessages((m) => [
+        ...m,
+        {
+          id: assistantMsgId,
+          role: "assistant",
+          content: "",
+          provider: "local",
+          model: selectedModel,
+          isComplete: false,
+        },
+      ]);
+
+      const controller = new AbortController();
+      streamControllerRef.current = controller;
+
+      try {
+        const runtime = getLocalRuntime();
+        const executor = new LocalChatExecutor(runtime, selectedModel);
+        let accumulated = "";
+        let lastUsage: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number } | undefined;
+
+        for await (const chunk of executor.execute(contextMessages, { signal: controller.signal })) {
+          if (controller.signal.aborted) break;
+          if (chunk.text) {
+            accumulated += chunk.text;
+          }
+          if (chunk.usage) {
+            lastUsage = chunk.usage;
+          }
+          setActiveMessages((m) =>
+            m.map((msg) =>
+              msg.id === assistantMsgId
+                ? {
+                    ...msg,
+                    content: accumulated,
+                    provider: "local",
+                    model: selectedModel,
+                    provider_metadata: lastUsage ? { usage: lastUsage } : msg.provider_metadata,
+                  }
+                : msg
+            )
+          );
+        }
+      } catch (e: any) {
+        if (e?.name === "AbortError") return;
+        setActiveMessages((m) => m.filter((msg) => msg.id !== assistantMsgId));
+        setStreamError(
+          e?.message || "Local model inference failed. Check device compatibility or switch models."
+        );
+        setLastFailedText(text);
+      } finally {
+        if (streamControllerRef.current === controller) {
+          streamControllerRef.current = null;
+          setPending(false);
+          setActiveMessages((m) =>
+            m
+              .map((msg) => (msg.id === assistantMsgId ? { ...msg, isComplete: true } : msg))
+              .filter((msg) => msg.role !== "assistant" || (msg.content && msg.content.trim() !== ""))
+          );
+        }
+      }
+      return;
+    }
+
     if (isTempMode) {
       // Temporary mode logic: use shared system endpoint
       const assistantMsgId = `a-${Date.now()}`;
@@ -776,7 +852,7 @@ export default function Chat() {
         }
       }
     }
-  }, [pending, isTempMode, tempMessages, activeChatId, activeChatTitle, cancelActiveStream, selectedProvider, selectedModel, syncMessages]);
+  }, [pending, isTempMode, tempMessages, messages, activeChatId, activeChatTitle, cancelActiveStream, selectedProvider, selectedModel, syncMessages]);
 
   const send = useCallback(() => {
     const text = draft.trim();
@@ -1187,7 +1263,7 @@ export default function Chat() {
                         )}
                       </div>
                     )}
-                    {isTempMode && !isAuthenticated && (isGuestLimitReached || tempMessages.length >= 30) ? (
+                    {isTempMode && !isAuthenticated && !isLocalProvider(selectedProvider) && (isGuestLimitReached || tempMessages.length >= 30) ? (
                       renderGuestLimitDock()
                     ) : !isTempMode && activeChatMeta?.is_archived ? (
                       renderArchivedDock()
@@ -1256,7 +1332,7 @@ export default function Chat() {
                         )}
                       </div>
                     )}
-                    {isTempMode && !isAuthenticated && (isGuestLimitReached || tempMessages.length >= 30) ? (
+                    {isTempMode && !isAuthenticated && !isLocalProvider(selectedProvider) && (isGuestLimitReached || tempMessages.length >= 30) ? (
                       renderGuestLimitDock()
                     ) : !isTempMode && activeChatMeta?.is_archived ? (
                       renderArchivedDock()

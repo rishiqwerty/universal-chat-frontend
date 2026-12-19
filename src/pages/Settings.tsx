@@ -21,6 +21,7 @@ import { useDocumentSEO } from "../hooks/useDocumentSEO";
 import { useAuth } from "../context/AuthContext";
 import TopupModal from "../components/TopupModal";
 import { getApiBaseUrl } from "../config";
+import { LocalModelSettings } from "../features/local-ai/components/LocalModelSettings";
 
 export default function Settings() {
   useDocumentSEO({
@@ -39,11 +40,13 @@ export default function Settings() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Tab management: "profile" | "providers" | "mcp"
-  const [activeTab, setActiveTab] = useState<"profile" | "providers" | "mcp">(() => {
+  // Tab management: "profile" | "providers" | "local" | "mcp"
+  const [activeTab, setActiveTab] = useState<"profile" | "providers" | "local" | "mcp">(() => {
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get("tab");
     if (tabParam === "profile") return "profile";
+    if (tabParam === "providers") return "providers";
+    if (tabParam === "local") return "local";
     if (tabParam === "mcp") return "mcp";
     return "profile";
   });
@@ -450,6 +453,18 @@ export default function Settings() {
               >
                 Providers & Theme
                 {activeTab === "providers" && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full" />
+                )}
+              </button>
+              <button
+                onClick={() => setActiveTab("local")}
+                className={`pb-3 text-xs sm:text-sm font-bold transition-all relative shrink-0 whitespace-nowrap ${activeTab === "local"
+                  ? "text-primary font-headline"
+                  : "text-textSecondary hover:text-textPrimary"
+                  }`}
+              >
+                On-Device AI
+                {activeTab === "local" && (
                   <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full" />
                 )}
               </button>
@@ -1010,6 +1025,10 @@ export default function Settings() {
                     )}
                   </div>
                 </div>
+              </div>
+            ) : activeTab === "local" ? (
+              <div className="animate-fade-in pb-10">
+                <LocalModelSettings />
               </div>
             ) : (
               <div className="space-y-6 sm:space-y-8 pb-10">

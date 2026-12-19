@@ -3,6 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { type ProviderModels, type OpenRouterModel, searchOpenRouterModels } from "../api/api";
 import PremiumModelModal from "./PremiumModelModal";
 import { isPremiumModel, mergeProviderModels, normalizeProviderName, getModelPolicy } from "../utils/modelUtils";
+import { useLocalModels } from "../features/local-ai/hooks/useLocalModels";
+import { LocalModelCard } from "../features/local-ai/components/LocalModelCard";
+import { DeviceCompatibility } from "../features/local-ai/components/DeviceCompatibility";
+import { isLocalProvider, LOCAL_PROVIDER_ID } from "../features/local-ai/runtime/ChatExecutor";
 
 type MessageInputProps = {
   inputRef?: React.RefObject<MessageInputHandle> | React.MutableRefObject<MessageInputHandle | null>;
@@ -203,8 +207,23 @@ export default function MessageInput({
   }, []);
 
   const [viewedProvider, setViewedProvider] = useState<string | null>(null);
+  const localModelsState = useLocalModels();
 
-  const normalizedModels = useMemo(() => mergeProviderModels(availableModels), [availableModels]);
+  const normalizedModels = useMemo(() => {
+    const merged = mergeProviderModels(availableModels);
+    const hasLocal = merged.some((p) => isLocalProvider(p.provider));
+    if (!hasLocal) {
+      merged.push({
+        provider: LOCAL_PROVIDER_ID,
+        display_name: "Local",
+        is_free: true,
+        text_models: localModelsState.models.map((m) => m.manifest.id),
+        status: "online",
+        reachable: true,
+      });
+    }
+    return merged;
+  }, [availableModels, localModelsState.models]);
   const activeProvider = useMemo(() => {
     const provToUse = viewedProvider || selectedProvider;
     if (!provToUse) return normalizedModels[0]?.provider || "";
@@ -295,7 +314,12 @@ export default function MessageInput({
         <span className={`${compact ? "max-w-[70px] sm:max-w-[130px]" : "max-w-[120px] sm:max-w-[180px]"} truncate`}>
           {selectedModel || "Select Model"}
         </span>
-        {isCurrentModelPremium && (
+        {isLocalProvider(selectedProvider) && (
+          <span className="rounded bg-emerald-500/15 px-1 py-0.2 text-[8px] font-black uppercase tracking-wider text-emerald-400 border border-emerald-500/30 shrink-0">
+            LOCAL
+          </span>
+        )}
+        {!isLocalProvider(selectedProvider) && isCurrentModelPremium && (
           <span className="rounded bg-primary/20 px-1 py-0.2 text-[8px] font-black uppercase tracking-wider text-primary border border-primary/30 shrink-0">
             PRO
           </span>
@@ -506,9 +530,9 @@ export default function MessageInput({
                                 <span className="truncate">{p.provider.charAt(0).toUpperCase() + p.provider.slice(1)}</span>
                                 {isLocal ? (
                                   <span className={`text-[7px] font-black uppercase px-1 py-0.2 rounded shrink-0 ${
-                                    isSelected ? 'bg-background/20 text-background' : 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
+                                    isSelected ? 'bg-background/20 text-background' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                                   }`}>
-                                    SOON
+                                    LOCAL
                                   </span>
                                 ) : isPrem ? (
                                   <span className={`text-[7px] font-black uppercase px-1 py-0.2 rounded shrink-0 ${
@@ -597,18 +621,48 @@ export default function MessageInput({
 
                     <div className="flex-1 overflow-y-auto custom-scrollbar p-2">
                       {currentProviderData?.provider.toLowerCase() === "local" ? (
-                        <div className="flex flex-col items-center justify-center p-6 text-center h-full my-auto">
-                          <div className="h-10 w-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-500 flex items-center justify-center mb-2.5 shadow-[0_0_15px_rgba(245,158,11,0.15)]">
-                            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
+                        <div className="space-y-2.5 p-1">
+                          <div className="flex items-center justify-between px-1">
+                            <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-400">
+                              On-Device Models (Private)
+                            </span>
                           </div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-amber-500 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full mb-1.5">
-                            Coming Soon
-                          </span>
-                          <h3 className="text-xs font-bold text-textPrimary">Local LLM Integration</h3>
-                          <p className="text-[11px] text-textMuted max-w-[200px] mt-1 leading-relaxed">
-                            Direct local inference with Ollama, LM Studio, and vLLM is coming soon.
+                          <DeviceCompatibility
+                            capabilities={localModelsState.capabilities}
+                            compatibility={localModelsState.models[0]?.compatibility}
+                            compact
+                          />
+                          <div className="space-y-2">
+                            {localModelsState.models.map((entry) => (
+                              <LocalModelCard
+                                key={entry.manifest.id}
+                                entry={entry}
+                                compact
+                                isSelected={
+                                  isLocalProvider(selectedProvider) &&
+                                  selectedModel === entry.manifest.id
+                                }
+                                onDownload={localModelsState.downloadModel}
+                                onCancel={localModelsState.cancelDownload}
+                                onLoad={async (id) => {
+                                  await localModelsState.loadModel(id);
+                                  onModelChange(LOCAL_PROVIDER_ID, id);
+                                  setShowPicker(false);
+                                }}
+                                onUnload={localModelsState.unloadModel}
+                                onDelete={localModelsState.deleteModel}
+                                onSelect={async (id) => {
+                                  if (entry.status !== "ready") {
+                                    await localModelsState.loadModel(id);
+                                  }
+                                  onModelChange(LOCAL_PROVIDER_ID, id);
+                                  setShowPicker(false);
+                                }}
+                              />
+                            ))}
+                          </div>
+                          <p className="px-1 text-[10px] text-textMuted leading-relaxed">
+                            Runs locally in your browser via WebGPU. Local prompts are never sent to cloud inference APIs.
                           </p>
                         </div>
                       ) : modelSearch.trim() ? (
