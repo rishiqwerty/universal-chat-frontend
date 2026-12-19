@@ -9,6 +9,9 @@ export interface GenerationOptions {
   temperature?: number;
   topP?: number;
   maxTokens?: number;
+  frequencyPenalty?: number;
+  presencePenalty?: number;
+  repetitionPenalty?: number;
   signal?: AbortSignal;
 }
 

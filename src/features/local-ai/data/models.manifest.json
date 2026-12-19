@@ -1,5 +1,97 @@
 [
   {
+    "id": "LFM2.5-350M-q4f16_1-MLC",
+    "name": "LFM2.5 350M (Q4)",
+    "description": "Liquid AI compact 350M model — smallest chat download in WebLLM (~195 MB). Fast, lightweight, and good for quick offline testing.",
+    "version": "1.0.0",
+    "engine": "webllm",
+    "modelFormat": "MLC-WebGPU",
+    "quantization": "q4f16_1",
+    "contextWindow": 4096,
+    "defaultMaxTokens": 512,
+    "downloadSizeBytes": 204302700,
+    "modelBaseUrl": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC",
+    "modelLibUrl": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/LFM2.5-350M-q4f16_1_cs1k-webgpu.wasm",
+    "files": [
+      {
+        "path": "mlc-build-info.json",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/mlc-build-info.json",
+        "sizeBytes": 3098
+      },
+      {
+        "path": "mlc-chat-config.json",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+        "sizeBytes": 2512
+      },
+      {
+        "path": "params_shard_0.bin",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/params_shard_0.bin",
+        "sizeBytes": 33554432
+      },
+      {
+        "path": "params_shard_1.bin",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/params_shard_1.bin",
+        "sizeBytes": 32827520
+      },
+      {
+        "path": "params_shard_2.bin",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/params_shard_2.bin",
+        "sizeBytes": 32170368
+      },
+      {
+        "path": "params_shard_3.bin",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/params_shard_3.bin",
+        "sizeBytes": 32170496
+      },
+      {
+        "path": "params_shard_4.bin",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+        "sizeBytes": 30400768
+      },
+      {
+        "path": "params_shard_5.bin",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/params_shard_5.bin",
+        "sizeBytes": 30400768
+      },
+      {
+        "path": "params_shard_6.bin",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/params_shard_6.bin",
+        "sizeBytes": 7966720
+      },
+      {
+        "path": "tensor-cache.json",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/tensor-cache.json",
+        "sizeBytes": 72034
+      },
+      {
+        "path": "tokenizer.json",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/tokenizer.json",
+        "sizeBytes": 4733389
+      },
+      {
+        "path": "tokenizer_config.json",
+        "url": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC/resolve/main/tokenizer_config.json",
+        "sizeBytes": 595
+      }
+    ],
+    "capabilities": [
+      "chat",
+      "offline",
+      "streaming"
+    ],
+    "requirements": {
+      "webgpu": true,
+      "requiredFeatures": [
+        "shader-f16"
+      ],
+      "minimumMemoryMB": 1024,
+      "estimatedVramMB": 532
+    },
+    "license": "LFM-Open-License-v1.0",
+    "source": "https://huggingface.co/mlc-ai/LFM2.5-350M-q4f16_1-MLC",
+    "notes": "Smallest chat download currently in WebLLM prebuiltAppConfig (195 MB, 12 files)."
+  },
+  {
     "id": "SmolLM2-360M-Instruct-q4f16_1-MLC",
     "name": "SmolLM2 360M Instruct (Q4)",
     "description": "Compact 4-bit quantized instruction model from HuggingFaceTB. Runs privately on-device via WebGPU with a smaller download than FP16 135M.",
@@ -13,25 +105,87 @@
     "modelBaseUrl": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC",
     "modelLibUrl": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/SmolLM2-360M-Instruct-q4f16_1_cs1k-webgpu.wasm",
     "files": [
-      { "path": "merges.txt", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/merges.txt", "sizeBytes": 466391 },
-      { "path": "mlc-chat-config.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json", "sizeBytes": 2021 },
-      { "path": "ndarray-cache.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/ndarray-cache.json", "sizeBytes": 124230 },
-      { "path": "params_shard_0.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_0.bin", "sizeBytes": 33459840 },
-      { "path": "params_shard_1.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_1.bin", "sizeBytes": 33200640 },
-      { "path": "params_shard_2.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_2.bin", "sizeBytes": 33200640 },
-      { "path": "params_shard_3.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_3.bin", "sizeBytes": 33200640 },
-      { "path": "params_shard_4.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_4.bin", "sizeBytes": 33200640 },
-      { "path": "params_shard_5.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_5.bin", "sizeBytes": 33200640 },
-      { "path": "params_shard_6.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_6.bin", "sizeBytes": 4151040 },
-      { "path": "tensor-cache.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/tensor-cache.json", "sizeBytes": 124230 },
-      { "path": "tokenizer.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/tokenizer.json", "sizeBytes": 2104556 },
-      { "path": "tokenizer_config.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/tokenizer_config.json", "sizeBytes": 3764 },
-      { "path": "vocab.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/vocab.json", "sizeBytes": 800662 }
+      {
+        "path": "merges.txt",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/merges.txt",
+        "sizeBytes": 466391
+      },
+      {
+        "path": "mlc-chat-config.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+        "sizeBytes": 2021
+      },
+      {
+        "path": "ndarray-cache.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/ndarray-cache.json",
+        "sizeBytes": 124230
+      },
+      {
+        "path": "params_shard_0.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_0.bin",
+        "sizeBytes": 33459840
+      },
+      {
+        "path": "params_shard_1.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_1.bin",
+        "sizeBytes": 33200640
+      },
+      {
+        "path": "params_shard_2.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_2.bin",
+        "sizeBytes": 33200640
+      },
+      {
+        "path": "params_shard_3.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_3.bin",
+        "sizeBytes": 33200640
+      },
+      {
+        "path": "params_shard_4.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+        "sizeBytes": 33200640
+      },
+      {
+        "path": "params_shard_5.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_5.bin",
+        "sizeBytes": 33200640
+      },
+      {
+        "path": "params_shard_6.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/params_shard_6.bin",
+        "sizeBytes": 4151040
+      },
+      {
+        "path": "tensor-cache.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/tensor-cache.json",
+        "sizeBytes": 124230
+      },
+      {
+        "path": "tokenizer.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/tokenizer.json",
+        "sizeBytes": 2104556
+      },
+      {
+        "path": "tokenizer_config.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/tokenizer_config.json",
+        "sizeBytes": 3764
+      },
+      {
+        "path": "vocab.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/resolve/main/vocab.json",
+        "sizeBytes": 800662
+      }
     ],
-    "capabilities": ["chat", "offline", "streaming"],
+    "capabilities": [
+      "chat",
+      "offline",
+      "streaming"
+    ],
     "requirements": {
       "webgpu": true,
-      "requiredFeatures": ["shader-f16"],
+      "requiredFeatures": [
+        "shader-f16"
+      ],
       "minimumMemoryMB": 1024,
       "estimatedVramMB": 377
     },
@@ -54,26 +208,92 @@
     "modelBaseUrl": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC",
     "modelLibUrl": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/SmolLM2-135M-Instruct-q0f16_cs1k-webgpu.wasm",
     "files": [
-      { "path": "merges.txt", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/merges.txt", "sizeBytes": 466391 },
-      { "path": "mlc-chat-config.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/mlc-chat-config.json", "sizeBytes": 2018 },
-      { "path": "ndarray-cache.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/ndarray-cache.json", "sizeBytes": 70279 },
-      { "path": "params_shard_0.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_0.bin", "sizeBytes": 56623104 },
-      { "path": "params_shard_1.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_1.bin", "sizeBytes": 30091392 },
-      { "path": "params_shard_2.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_2.bin", "sizeBytes": 32966784 },
-      { "path": "params_shard_3.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_3.bin", "sizeBytes": 30754944 },
-      { "path": "params_shard_4.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_4.bin", "sizeBytes": 32966784 },
-      { "path": "params_shard_5.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_5.bin", "sizeBytes": 30754944 },
-      { "path": "params_shard_6.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_6.bin", "sizeBytes": 32966784 },
-      { "path": "params_shard_7.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_7.bin", "sizeBytes": 21905280 },
-      { "path": "tensor-cache.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/tensor-cache.json", "sizeBytes": 70279 },
-      { "path": "tokenizer.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/tokenizer.json", "sizeBytes": 2104556 },
-      { "path": "tokenizer_config.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/tokenizer_config.json", "sizeBytes": 3764 },
-      { "path": "vocab.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/vocab.json", "sizeBytes": 800662 }
+      {
+        "path": "merges.txt",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/merges.txt",
+        "sizeBytes": 466391
+      },
+      {
+        "path": "mlc-chat-config.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/mlc-chat-config.json",
+        "sizeBytes": 2018
+      },
+      {
+        "path": "ndarray-cache.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/ndarray-cache.json",
+        "sizeBytes": 70279
+      },
+      {
+        "path": "params_shard_0.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_0.bin",
+        "sizeBytes": 56623104
+      },
+      {
+        "path": "params_shard_1.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_1.bin",
+        "sizeBytes": 30091392
+      },
+      {
+        "path": "params_shard_2.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_2.bin",
+        "sizeBytes": 32966784
+      },
+      {
+        "path": "params_shard_3.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_3.bin",
+        "sizeBytes": 30754944
+      },
+      {
+        "path": "params_shard_4.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_4.bin",
+        "sizeBytes": 32966784
+      },
+      {
+        "path": "params_shard_5.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_5.bin",
+        "sizeBytes": 30754944
+      },
+      {
+        "path": "params_shard_6.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_6.bin",
+        "sizeBytes": 32966784
+      },
+      {
+        "path": "params_shard_7.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/params_shard_7.bin",
+        "sizeBytes": 21905280
+      },
+      {
+        "path": "tensor-cache.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/tensor-cache.json",
+        "sizeBytes": 70279
+      },
+      {
+        "path": "tokenizer.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/tokenizer.json",
+        "sizeBytes": 2104556
+      },
+      {
+        "path": "tokenizer_config.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/tokenizer_config.json",
+        "sizeBytes": 3764
+      },
+      {
+        "path": "vocab.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f16-MLC/resolve/main/vocab.json",
+        "sizeBytes": 800662
+      }
     ],
-    "capabilities": ["chat", "offline", "streaming"],
+    "capabilities": [
+      "chat",
+      "offline",
+      "streaming"
+    ],
     "requirements": {
       "webgpu": true,
-      "requiredFeatures": ["shader-f16"],
+      "requiredFeatures": [
+        "shader-f16"
+      ],
       "minimumMemoryMB": 1024,
       "estimatedVramMB": 360
     },
@@ -95,24 +315,92 @@
     "modelBaseUrl": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC",
     "modelLibUrl": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/SmolLM2-135M-Instruct-q0f32_cs1k-webgpu.wasm",
     "files": [
-      { "path": "merges.txt", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/merges.txt", "sizeBytes": 466391 },
-      { "path": "mlc-chat-config.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/mlc-chat-config.json", "sizeBytes": 2018 },
-      { "path": "ndarray-cache-b16.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/ndarray-cache-b16.json", "sizeBytes": 69005 },
-      { "path": "ndarray-cache.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/ndarray-cache.json", "sizeBytes": 70279 },
-      { "path": "params_shard_0.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_0.bin", "sizeBytes": 56623104 },
-      { "path": "params_shard_1.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_1.bin", "sizeBytes": 30091392 },
-      { "path": "params_shard_2.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_2.bin", "sizeBytes": 32966784 },
-      { "path": "params_shard_3.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_3.bin", "sizeBytes": 30754944 },
-      { "path": "params_shard_4.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_4.bin", "sizeBytes": 32966784 },
-      { "path": "params_shard_5.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_5.bin", "sizeBytes": 30754944 },
-      { "path": "params_shard_6.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_6.bin", "sizeBytes": 32966784 },
-      { "path": "params_shard_7.bin", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_7.bin", "sizeBytes": 21905280 },
-      { "path": "tensor-cache.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/tensor-cache.json", "sizeBytes": 70279 },
-      { "path": "tokenizer.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/tokenizer.json", "sizeBytes": 2104556 },
-      { "path": "tokenizer_config.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/tokenizer_config.json", "sizeBytes": 3764 },
-      { "path": "vocab.json", "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/vocab.json", "sizeBytes": 800662 }
+      {
+        "path": "merges.txt",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/merges.txt",
+        "sizeBytes": 466391
+      },
+      {
+        "path": "mlc-chat-config.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/mlc-chat-config.json",
+        "sizeBytes": 2018
+      },
+      {
+        "path": "ndarray-cache-b16.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/ndarray-cache-b16.json",
+        "sizeBytes": 69005
+      },
+      {
+        "path": "ndarray-cache.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/ndarray-cache.json",
+        "sizeBytes": 70279
+      },
+      {
+        "path": "params_shard_0.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_0.bin",
+        "sizeBytes": 56623104
+      },
+      {
+        "path": "params_shard_1.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_1.bin",
+        "sizeBytes": 30091392
+      },
+      {
+        "path": "params_shard_2.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_2.bin",
+        "sizeBytes": 32966784
+      },
+      {
+        "path": "params_shard_3.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_3.bin",
+        "sizeBytes": 30754944
+      },
+      {
+        "path": "params_shard_4.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_4.bin",
+        "sizeBytes": 32966784
+      },
+      {
+        "path": "params_shard_5.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_5.bin",
+        "sizeBytes": 30754944
+      },
+      {
+        "path": "params_shard_6.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_6.bin",
+        "sizeBytes": 32966784
+      },
+      {
+        "path": "params_shard_7.bin",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/params_shard_7.bin",
+        "sizeBytes": 21905280
+      },
+      {
+        "path": "tensor-cache.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/tensor-cache.json",
+        "sizeBytes": 70279
+      },
+      {
+        "path": "tokenizer.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/tokenizer.json",
+        "sizeBytes": 2104556
+      },
+      {
+        "path": "tokenizer_config.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/tokenizer_config.json",
+        "sizeBytes": 3764
+      },
+      {
+        "path": "vocab.json",
+        "url": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC/resolve/main/vocab.json",
+        "sizeBytes": 800662
+      }
     ],
-    "capabilities": ["chat", "offline", "streaming"],
+    "capabilities": [
+      "chat",
+      "offline",
+      "streaming"
+    ],
     "requirements": {
       "webgpu": true,
       "requiredFeatures": [],
@@ -122,5 +410,726 @@
     "license": "Apache-2.0",
     "source": "https://huggingface.co/mlc-ai/SmolLM2-135M-Instruct-q0f32-MLC",
     "notes": "No shader-f16 required. Managed directly by WebLLM's prebuilt artifact cache."
+  },
+  {
+    "id": "Llama-3.2-1B-Instruct-q4f16_1-MLC",
+    "name": "Llama 3.2 1B Instruct (Q4)",
+    "description": "Strong compact 1B instruction model from Meta. Much better reasoning and basic code generation than SmolLM2 135M/360M while still running on modest WebGPU devices.",
+    "version": "1.0.0",
+    "engine": "webllm",
+    "modelFormat": "MLC-WebGPU",
+    "quantization": "q4f16_1",
+    "contextWindow": 4096,
+    "defaultMaxTokens": 512,
+    "downloadSizeBytes": 704519428,
+    "modelBaseUrl": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC",
+    "modelLibUrl": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/Llama-3.2-1B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+    "files": [
+      {
+        "path": "mlc-chat-config.json",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+        "sizeBytes": 2329
+      },
+      {
+        "path": "ndarray-cache.json",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/ndarray-cache.json",
+        "sizeBytes": 67081
+      },
+      {
+        "path": "params_shard_0.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_0.bin",
+        "sizeBytes": 131334144
+      },
+      {
+        "path": "params_shard_1.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_1.bin",
+        "sizeBytes": 16777216
+      },
+      {
+        "path": "params_shard_10.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_10.bin",
+        "sizeBytes": 16777216
+      },
+      {
+        "path": "params_shard_11.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_11.bin",
+        "sizeBytes": 25444352
+      },
+      {
+        "path": "params_shard_12.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_12.bin",
+        "sizeBytes": 31854592
+      },
+      {
+        "path": "params_shard_13.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_13.bin",
+        "sizeBytes": 30679040
+      },
+      {
+        "path": "params_shard_14.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_14.bin",
+        "sizeBytes": 32116736
+      },
+      {
+        "path": "params_shard_15.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_15.bin",
+        "sizeBytes": 16777216
+      },
+      {
+        "path": "params_shard_16.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_16.bin",
+        "sizeBytes": 25444352
+      },
+      {
+        "path": "params_shard_17.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_17.bin",
+        "sizeBytes": 31854592
+      },
+      {
+        "path": "params_shard_18.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_18.bin",
+        "sizeBytes": 30679040
+      },
+      {
+        "path": "params_shard_19.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_19.bin",
+        "sizeBytes": 32116736
+      },
+      {
+        "path": "params_shard_2.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_2.bin",
+        "sizeBytes": 31498240
+      },
+      {
+        "path": "params_shard_20.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_20.bin",
+        "sizeBytes": 16777216
+      },
+      {
+        "path": "params_shard_21.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_21.bin",
+        "sizeBytes": 25444352
+      },
+      {
+        "path": "params_shard_3.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_3.bin",
+        "sizeBytes": 30679040
+      },
+      {
+        "path": "params_shard_4.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+        "sizeBytes": 32116736
+      },
+      {
+        "path": "params_shard_5.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_5.bin",
+        "sizeBytes": 16777216
+      },
+      {
+        "path": "params_shard_6.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_6.bin",
+        "sizeBytes": 25444352
+      },
+      {
+        "path": "params_shard_7.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_7.bin",
+        "sizeBytes": 31854592
+      },
+      {
+        "path": "params_shard_8.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_8.bin",
+        "sizeBytes": 30679040
+      },
+      {
+        "path": "params_shard_9.bin",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/params_shard_9.bin",
+        "sizeBytes": 32116736
+      },
+      {
+        "path": "tensor-cache.json",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/tensor-cache.json",
+        "sizeBytes": 67081
+      },
+      {
+        "path": "tokenizer.json",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/tokenizer.json",
+        "sizeBytes": 9085657
+      },
+      {
+        "path": "tokenizer_config.json",
+        "url": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/resolve/main/tokenizer_config.json",
+        "sizeBytes": 54528
+      }
+    ],
+    "capabilities": [
+      "chat",
+      "code",
+      "offline",
+      "streaming"
+    ],
+    "requirements": {
+      "webgpu": true,
+      "requiredFeatures": [],
+      "minimumMemoryMB": 2048,
+      "estimatedVramMB": 880
+    },
+    "license": "Llama-3.2-Community",
+    "source": "https://huggingface.co/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC",
+    "notes": "Good balance of quality and size (~672 MB download, ~880 MB VRAM)."
+  },
+  {
+    "id": "Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC",
+    "name": "Qwen2.5 Coder 1.5B Instruct (Q4)",
+    "description": "Coding-specialized 1.5B model tuned for writing and explaining Python, TypeScript, and other languages directly on-device.",
+    "version": "1.0.0",
+    "engine": "webllm",
+    "modelFormat": "MLC-WebGPU",
+    "quantization": "q4f16_1",
+    "contextWindow": 4096,
+    "defaultMaxTokens": 1024,
+    "downloadSizeBytes": 880286123,
+    "modelBaseUrl": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC",
+    "modelLibUrl": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/Qwen2-1.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+    "files": [
+      {
+        "path": "merges.txt",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/merges.txt",
+        "sizeBytes": 1671839
+      },
+      {
+        "path": "mlc-chat-config.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+        "sizeBytes": 2016
+      },
+      {
+        "path": "ndarray-cache.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/ndarray-cache.json",
+        "sizeBytes": 124489
+      },
+      {
+        "path": "params_shard_0.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_0.bin",
+        "sizeBytes": 116686848
+      },
+      {
+        "path": "params_shard_1.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_1.bin",
+        "sizeBytes": 22330368
+      },
+      {
+        "path": "params_shard_10.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_10.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_11.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_11.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_12.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_12.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_13.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_13.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_14.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_14.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_15.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_15.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_16.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_16.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_17.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_17.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_18.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_18.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_19.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_19.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_2.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_2.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_20.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_20.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_21.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_21.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_22.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_22.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_23.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_23.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_24.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_24.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_25.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_25.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_26.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_26.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_27.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_27.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_28.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_28.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_29.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_29.bin",
+        "sizeBytes": 18589696
+      },
+      {
+        "path": "params_shard_3.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_3.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_4.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_5.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_5.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_6.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_6.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_7.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_7.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_8.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_8.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "params_shard_9.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/params_shard_9.bin",
+        "sizeBytes": 26331136
+      },
+      {
+        "path": "tensor-cache.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/tensor-cache.json",
+        "sizeBytes": 124489
+      },
+      {
+        "path": "tokenizer.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/tokenizer.json",
+        "sizeBytes": 7031645
+      },
+      {
+        "path": "tokenizer_config.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/tokenizer_config.json",
+        "sizeBytes": 7228
+      },
+      {
+        "path": "vocab.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC/resolve/main/vocab.json",
+        "sizeBytes": 2776833
+      }
+    ],
+    "capabilities": [
+      "chat",
+      "code",
+      "offline",
+      "streaming"
+    ],
+    "requirements": {
+      "webgpu": true,
+      "requiredFeatures": [],
+      "minimumMemoryMB": 3072,
+      "estimatedVramMB": 1630
+    },
+    "license": "Apache-2.0",
+    "source": "https://huggingface.co/mlc-ai/Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC",
+    "notes": "Best local option for coding tasks (~839 MB download, ~1.6 GB VRAM)."
+  },
+  {
+    "id": "Qwen3.5-0.8B-q4f16_1-MLC",
+    "name": "Qwen3.5 0.8B (Q4)",
+    "description": "Newest compact Qwen3.5 0.8B model quantized to Q4. Strong instruction following and chat quality for modest WebGPU devices.",
+    "version": "1.0.0",
+    "engine": "webllm",
+    "modelFormat": "MLC-WebGPU",
+    "quantization": "q4f16_1",
+    "contextWindow": 4096,
+    "defaultMaxTokens": 768,
+    "downloadSizeBytes": 447175503,
+    "modelBaseUrl": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC",
+    "modelLibUrl": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/Qwen3.5-0.8B-q4f16_1_cs1k-webgpu.wasm",
+    "files": [
+      {
+        "path": "merges.txt",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/merges.txt",
+        "sizeBytes": 3353259
+      },
+      {
+        "path": "mlc-chat-config.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+        "sizeBytes": 2358
+      },
+      {
+        "path": "params_shard_0.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_0.bin",
+        "sizeBytes": 127139840
+      },
+      {
+        "path": "params_shard_1.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_1.bin",
+        "sizeBytes": 33193984
+      },
+      {
+        "path": "params_shard_10.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_10.bin",
+        "sizeBytes": 3688064
+      },
+      {
+        "path": "params_shard_2.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_2.bin",
+        "sizeBytes": 32243712
+      },
+      {
+        "path": "params_shard_3.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_3.bin",
+        "sizeBytes": 31850496
+      },
+      {
+        "path": "params_shard_4.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+        "sizeBytes": 33030144
+      },
+      {
+        "path": "params_shard_5.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_5.bin",
+        "sizeBytes": 33030144
+      },
+      {
+        "path": "params_shard_6.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_6.bin",
+        "sizeBytes": 30965760
+      },
+      {
+        "path": "params_shard_7.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_7.bin",
+        "sizeBytes": 33030144
+      },
+      {
+        "path": "params_shard_8.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_8.bin",
+        "sizeBytes": 32735232
+      },
+      {
+        "path": "params_shard_9.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/params_shard_9.bin",
+        "sizeBytes": 33030144
+      },
+      {
+        "path": "tensor-cache-b16.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/tensor-cache-b16.json",
+        "sizeBytes": 167260
+      },
+      {
+        "path": "tensor-cache.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/tensor-cache.json",
+        "sizeBytes": 167512
+      },
+      {
+        "path": "tokenizer.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/tokenizer.json",
+        "sizeBytes": 12807982
+      },
+      {
+        "path": "tokenizer_config.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/tokenizer_config.json",
+        "sizeBytes": 16709
+      },
+      {
+        "path": "vocab.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC/resolve/main/vocab.json",
+        "sizeBytes": 6722759
+      }
+    ],
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code",
+      "offline",
+      "streaming"
+    ],
+    "requirements": {
+      "webgpu": true,
+      "requiredFeatures": [],
+      "minimumMemoryMB": 2560,
+      "estimatedVramMB": 1629
+    },
+    "license": "Apache-2.0",
+    "source": "https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC",
+    "notes": "Newest compact Qwen3.5 release in WebLLM."
+  },
+  {
+    "id": "Qwen3-1.7B-q4f16_1-MLC",
+    "name": "Qwen3 1.7B (Q4)",
+    "description": "Capable Qwen3 1.7B model with strong reasoning, general knowledge, and coding performance for desktop browsers with WebGPU.",
+    "version": "1.0.0",
+    "engine": "webllm",
+    "modelFormat": "MLC-WebGPU",
+    "quantization": "q4f16_1",
+    "contextWindow": 4096,
+    "defaultMaxTokens": 1024,
+    "downloadSizeBytes": 984153296,
+    "modelBaseUrl": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC",
+    "modelLibUrl": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/Qwen3-1.7B-q4f16_1_cs1k-webgpu.wasm",
+    "files": [
+      {
+        "path": "merges.txt",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/merges.txt",
+        "sizeBytes": 1671853
+      },
+      {
+        "path": "mlc-chat-config.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/mlc-chat-config.json",
+        "sizeBytes": 2075
+      },
+      {
+        "path": "ndarray-cache.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/ndarray-cache.json",
+        "sizeBytes": 134335
+      },
+      {
+        "path": "params_shard_0.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_0.bin",
+        "sizeBytes": 155582464
+      },
+      {
+        "path": "params_shard_1.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_1.bin",
+        "sizeBytes": 26529792
+      },
+      {
+        "path": "params_shard_10.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_10.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_11.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_11.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_12.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_12.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_13.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_13.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_14.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_14.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_15.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_15.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_16.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_16.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_17.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_17.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_18.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_18.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_19.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_19.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_2.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_2.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_20.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_20.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_21.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_21.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_22.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_22.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_23.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_23.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_24.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_24.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_25.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_25.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_26.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_26.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_27.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_27.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_28.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_28.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_29.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_29.bin",
+        "sizeBytes": 21242368
+      },
+      {
+        "path": "params_shard_3.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_3.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_4.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_4.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_5.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_5.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_6.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_6.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_7.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_7.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_8.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_8.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "params_shard_9.bin",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/params_shard_9.bin",
+        "sizeBytes": 28320256
+      },
+      {
+        "path": "tensor-cache.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/tensor-cache.json",
+        "sizeBytes": 134335
+      },
+      {
+        "path": "tokenizer.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/tokenizer.json",
+        "sizeBytes": 11422654
+      },
+      {
+        "path": "tokenizer_config.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/tokenizer_config.json",
+        "sizeBytes": 9675
+      },
+      {
+        "path": "vocab.json",
+        "url": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC/resolve/main/vocab.json",
+        "sizeBytes": 2776833
+      }
+    ],
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "code",
+      "offline",
+      "streaming"
+    ],
+    "requirements": {
+      "webgpu": true,
+      "requiredFeatures": [],
+      "minimumMemoryMB": 3584,
+      "estimatedVramMB": 2037
+    },
+    "license": "Apache-2.0",
+    "source": "https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC",
+    "notes": "Great desktop browser option (~2 GB VRAM)."
   }
 ]

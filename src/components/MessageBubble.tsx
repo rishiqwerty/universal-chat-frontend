@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, memo } from "react";
+import { useState, useMemo, useCallback, useEffect, memo } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
@@ -37,11 +37,56 @@ function extractTextContent(node: any): string {
   return "";
 }
 
+const LANG_EXTENSIONS: Record<string, string> = {
+  python: "py",
+  py: "py",
+  javascript: "js",
+  js: "js",
+  typescript: "ts",
+  ts: "ts",
+  tsx: "tsx",
+  jsx: "jsx",
+  html: "html",
+  css: "css",
+  json: "json",
+  bash: "sh",
+  sh: "sh",
+  shell: "sh",
+  zsh: "sh",
+  sql: "sql",
+  java: "java",
+  cpp: "cpp",
+  "c++": "cpp",
+  c: "c",
+  go: "go",
+  rust: "rs",
+  rs: "rs",
+  yaml: "yml",
+  yml: "yml",
+  markdown: "md",
+  md: "md",
+};
+
+function downloadCodeFile(code: string, lang: string): void {
+  const ext = LANG_EXTENSIONS[(lang || "").toLowerCase()] || "txt";
+  const filename = `neurarch-code-${Date.now()}.${ext}`;
+  const blob = new Blob([code], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
 function CodeBlock({
   rawCode,
   lang,
   children,
   showRunButton,
+  canEdit,
   onRun,
   onCopy,
   isCopied,
@@ -50,12 +95,23 @@ function CodeBlock({
   lang: string;
   children: React.ReactNode;
   showRunButton: boolean;
-  onRun: () => void;
-  onCopy: () => void;
+  canEdit: boolean;
+  onRun: (code: string) => void;
+  onCopy: (code: string) => void;
   isCopied: boolean;
 }) {
-  const lineCount = (rawCode.match(/\n/g) || []).length + 1;
-  const isLong = lineCount > 10 || rawCode.length > 350;
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedCode, setEditedCode] = useState(rawCode);
+  const activeCode = isEditing || editedCode !== rawCode ? editedCode : rawCode;
+
+  useEffect(() => {
+    if (!isEditing) {
+      setEditedCode(rawCode);
+    }
+  }, [rawCode, isEditing]);
+
+  const lineCount = (activeCode.match(/\n/g) || []).length + 1;
+  const isLong = lineCount > 10 || activeCode.length > 350;
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -66,6 +122,11 @@ function CodeBlock({
           <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-textSecondary">
             {lang || "code"}
           </span>
+          {editedCode !== rawCode && (
+            <span className="rounded bg-primary/15 px-1.5 py-0.5 text-[9px] font-bold uppercase text-primary">
+              Edited
+            </span>
+          )}
           {isLong && (
             <span className="text-[10px] font-medium text-textMuted/70">({lineCount} lines)</span>
           )}
@@ -74,7 +135,7 @@ function CodeBlock({
           {showRunButton && (
             <button
               type="button"
-              onClick={onRun}
+              onClick={() => onRun(activeCode)}
               className="flex items-center gap-1 rounded bg-primary/20 px-2 py-0.5 text-[11px] font-bold text-primary transition-colors hover:bg-primary hover:text-background"
               title="Run web code in interactive sandbox"
             >
@@ -84,9 +145,43 @@ function CodeBlock({
               Run Code
             </button>
           )}
+          {canEdit && (
+            <button
+              type="button"
+              onClick={() => setIsEditing((prev) => !prev)}
+              className={`rounded px-2 py-0.5 text-[11px] font-semibold transition-colors ${
+                isEditing
+                  ? "bg-primary text-background"
+                  : "text-textMuted hover:text-textPrimary"
+              }`}
+              title={isEditing ? "Finish editing" : "Edit code"}
+            >
+              {isEditing ? "Done" : "Edit"}
+            </button>
+          )}
+          {isEditing && editedCode !== rawCode && (
+            <button
+              type="button"
+              onClick={() => setEditedCode(rawCode)}
+              className="text-[11px] text-amber-400 hover:text-amber-300 transition-colors"
+              title="Reset to original generated code"
+            >
+              Reset
+            </button>
+          )}
+          {canEdit && (
+            <button
+              type="button"
+              onClick={() => downloadCodeFile(activeCode, lang)}
+              className="text-[11px] text-textMuted hover:text-textPrimary transition-colors"
+              title="Download code file"
+            >
+              Download
+            </button>
+          )}
           <button
             type="button"
-            onClick={onCopy}
+            onClick={() => onCopy(activeCode)}
             className="text-[11px] text-textMuted hover:text-textPrimary transition-colors"
           >
             {isCopied ? "Copied!" : "Copy"}
@@ -95,17 +190,33 @@ function CodeBlock({
       </div>
 
       {/* Code Body Container */}
-      <div className={`relative transition-all duration-300 ${isLong && !isExpanded ? "max-h-[220px] overflow-hidden" : ""}`}>
-        <pre className="overflow-x-auto p-4 text-[13px] leading-relaxed">{children}</pre>
+      {isEditing ? (
+        <textarea
+          value={editedCode}
+          onChange={(e) => setEditedCode(e.target.value)}
+          rows={Math.min(Math.max(lineCount, 4), 24)}
+          spellCheck={false}
+          className="w-full resize-y bg-[#0d0d0e] p-4 font-mono text-[13px] leading-relaxed text-textPrimary focus:outline-none focus:ring-1 focus:ring-primary/40 custom-scrollbar"
+        />
+      ) : (
+        <div className={`relative transition-all duration-300 ${isLong && !isExpanded ? "max-h-[220px] overflow-hidden" : ""}`}>
+          {editedCode !== rawCode ? (
+            <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-textPrimary whitespace-pre">
+              {editedCode}
+            </pre>
+          ) : (
+            <pre className="overflow-x-auto p-4 text-[13px] leading-relaxed">{children}</pre>
+          )}
 
-        {/* Gradient Overlay for collapsed code */}
-        {isLong && !isExpanded && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0d0d0e] via-[#0d0d0e]/80 to-transparent" />
-        )}
-      </div>
+          {/* Gradient Overlay for collapsed code */}
+          {isLong && !isExpanded && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0d0d0e] via-[#0d0d0e]/80 to-transparent" />
+          )}
+        </div>
+      )}
 
       {/* Show More / Show Less Toggle Button */}
-      {isLong && (
+      {!isEditing && isLong && (
         <div className="relative z-10 flex items-center justify-center border-t border-border/10 bg-[#0d0d0e] py-1.5">
           <button
             type="button"
@@ -267,12 +378,13 @@ const MessageBubble = memo(function MessageBubble({ id, role, content, images, o
                       rawCode={rawCode}
                       lang={lang}
                       showRunButton={showRunButton}
-                      onRun={() => {
-                        const snippetData = extractExecutableSnippet(rawCode, lang);
+                      canEdit={isComplete !== false}
+                      onRun={(codeToRun) => {
+                        const snippetData = extractExecutableSnippet(codeToRun, lang);
                         setRunnerData(snippetData);
                         setIsRunnerOpen(true);
                       }}
-                      onCopy={() => handleCopyText(rawCode, 1)}
+                      onCopy={(codeToCopy) => handleCopyText(codeToCopy, 1)}
                       isCopied={copiedIndex === 1}
                     >
                       {children}

@@ -69,9 +69,32 @@ export function LocalModelCard({
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-textMuted">
-        <span className="rounded border border-border bg-elevated px-1.5 py-0.5 font-mono text-textSecondary">
-          {formatBytes(manifest.downloadSizeBytes)}
+        <span
+          className="rounded border border-primary/40 bg-primary/15 px-1.5 py-0.5 font-mono font-bold text-primary"
+          title="Total model download size"
+        >
+          {formatBytes(manifest.downloadSizeBytes)} download
         </span>
+        {manifest.requirements.estimatedVramMB && (
+          <span
+            className="rounded border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 font-mono font-semibold text-amber-300"
+            title="Estimated GPU/WebGPU VRAM required to load this model"
+          >
+            ~{manifest.requirements.estimatedVramMB >= 1024
+              ? `${(manifest.requirements.estimatedVramMB / 1024).toFixed(1)} GB`
+              : `${manifest.requirements.estimatedVramMB} MB`} VRAM
+          </span>
+        )}
+        {manifest.requirements.minimumMemoryMB && (
+          <span
+            className="rounded border border-border bg-elevated px-1.5 py-0.5 font-mono font-semibold text-textSecondary"
+            title="Recommended minimum system memory"
+          >
+            Min {manifest.requirements.minimumMemoryMB >= 1024
+              ? `${(manifest.requirements.minimumMemoryMB / 1024).toFixed(1)} GB`
+              : `${manifest.requirements.minimumMemoryMB} MB`} RAM
+          </span>
+        )}
         {manifest.quantization && (
           <span className="rounded border border-border bg-elevated px-1.5 py-0.5 uppercase">
             {manifest.quantization}
@@ -80,9 +103,11 @@ export function LocalModelCard({
         <span className="rounded border border-border bg-elevated px-1.5 py-0.5 uppercase">
           {manifest.engine}
         </span>
-        <span className="rounded border border-border bg-elevated px-1.5 py-0.5">
-          {manifest.license}
-        </span>
+        {!compact && (
+          <span className="rounded border border-border bg-elevated px-1.5 py-0.5">
+            {manifest.license}
+          </span>
+        )}
         {!compact &&
           manifest.capabilities.map((cap) => (
             <span key={cap} className="rounded border border-border bg-elevated px-1.5 py-0.5 capitalize">

@@ -69,6 +69,29 @@ export function useLocalModels() {
       })
     );
 
+    // Sort compatible models to the top:
+    // 1. Ready  2. Downloaded  3. Compatible (recommended, then smallest)  4. Unsupported
+    const statusRank: Record<LocalModelStatus, number> = {
+      ready: 0,
+      loading: 1,
+      downloading: 2,
+      downloaded: 3,
+      not_downloaded: 4,
+      error: 5,
+      unsupported: 6,
+    };
+    entries.sort((a, b) => {
+      if (a.compatibility.supported !== b.compatibility.supported) {
+        return a.compatibility.supported ? -1 : 1;
+      }
+      const rankDiff = statusRank[a.status] - statusRank[b.status];
+      if (rankDiff !== 0) return rankDiff;
+      if (Boolean(a.manifest.recommended) !== Boolean(b.manifest.recommended)) {
+        return a.manifest.recommended ? -1 : 1;
+      }
+      return a.manifest.downloadSizeBytes - b.manifest.downloadSizeBytes;
+    });
+
     setModels(entries);
     setIsInitializing(false);
   }, []);

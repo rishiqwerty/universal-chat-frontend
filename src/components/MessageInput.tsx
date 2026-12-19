@@ -22,7 +22,14 @@ type MessageInputProps = {
   selectedModel: string | null;
   onModelChange: (provider: string, model: string) => void;
   isTempMode?: boolean;
+  isAuthenticated?: boolean;
   showDisclaimer?: boolean;
+  localMetrics?: {
+    tokensPerSec: number | null;
+    tokenCount: number;
+    jsHeapMB: number | null;
+    estimatedVramMB: number | null;
+  };
 };
 
 export interface MessageInputHandle {
@@ -45,7 +52,9 @@ export default function MessageInput({
   selectedModel,
   onModelChange,
   isTempMode,
+  isAuthenticated = true,
   showDisclaimer = false,
+  localMetrics,
 }: MessageInputProps) {
   const [showPicker, setShowPicker] = useState(false);
   const [premiumModalData, setPremiumModalData] = useState<{ provider: string; model: string } | null>(null);
@@ -110,9 +119,10 @@ export default function MessageInput({
     // Calculate dynamic available single-line width using live DOM measurements
     if (containerRef.current) {
       const containerW = containerRef.current.clientWidth;
-      const modelW = isTempMode 
-        ? 0 
-        : (modelSelectorRef.current?.offsetWidth || lastModelWidthRef.current || (window.innerWidth < 640 ? 110 : 160));
+      const modelW =
+        modelSelectorRef.current?.offsetWidth ||
+        lastModelWidthRef.current ||
+        (window.innerWidth < 640 ? 110 : 160);
       const sendW = 40;
       const paddingW = 24;
       singleLineWidthRef.current = Math.max(containerW - modelW - sendW - paddingW, 100);
@@ -210,6 +220,28 @@ export default function MessageInput({
   const localModelsState = useLocalModels();
 
   const normalizedModels = useMemo(() => {
+    // In Temporary / Incognito mode, only expose Temp Cloud (existing /chat/temp) and On-Device Local models
+    if (isTempMode) {
+      return [
+        {
+          provider: "temp",
+          display_name: "Cloud (Temp)",
+          is_free: true,
+          text_models: ["Cloud Auto"],
+          status: "online" as const,
+          reachable: true,
+        },
+        {
+          provider: LOCAL_PROVIDER_ID,
+          display_name: "Local",
+          is_free: true,
+          text_models: localModelsState.models.map((m) => m.manifest.id),
+          status: "online" as const,
+          reachable: true,
+        },
+      ];
+    }
+
     const merged = mergeProviderModels(availableModels);
     const hasLocal = merged.some((p) => isLocalProvider(p.provider));
     if (!hasLocal) {
@@ -223,7 +255,7 @@ export default function MessageInput({
       });
     }
     return merged;
-  }, [availableModels, localModelsState.models]);
+  }, [isTempMode, availableModels, localModelsState.models]);
   const activeProvider = useMemo(() => {
     const provToUse = viewedProvider || selectedProvider;
     if (!provToUse) return normalizedModels[0]?.provider || "";
@@ -273,8 +305,7 @@ export default function MessageInput({
   }, [showPicker, selectedProvider]);
 
   const renderModelSelector = (compact?: boolean) => {
-    if (isTempMode) return null;
-    if (isLoadingModels && normalizedModels.length === 0) {
+    if (!isTempMode && isLoadingModels && normalizedModels.length === 0) {
       return (
         <div className="flex items-center gap-1 rounded-xl px-2 py-1 text-[10px] sm:text-[11px] font-semibold text-textMuted bg-elevated/40 border border-border/30">
           <div className="h-2 w-2 animate-spin rounded-full border-2 border-primary border-t-transparent" />
@@ -312,14 +343,16 @@ export default function MessageInput({
           <div className="h-1.5 w-1.5 rounded-full bg-primary/70 group-hover:bg-primary transition-colors shrink-0" />
         )}
         <span className={`${compact ? "max-w-[70px] sm:max-w-[130px]" : "max-w-[120px] sm:max-w-[180px]"} truncate`}>
-          {selectedModel || "Select Model"}
+          {isTempMode && !isLocalProvider(selectedProvider)
+            ? "Cloud Auto"
+            : selectedModel || "Select Model"}
         </span>
         {isLocalProvider(selectedProvider) && (
-          <span className="rounded bg-emerald-500/15 px-1 py-0.2 text-[8px] font-black uppercase tracking-wider text-emerald-400 border border-emerald-500/30 shrink-0">
+          <span className="rounded bg-yellow-400/15 px-1 py-0.2 text-[8px] font-black uppercase tracking-wider text-yellow-400 border border-yellow-400/30 shrink-0">
             LOCAL
           </span>
         )}
-        {!isLocalProvider(selectedProvider) && isCurrentModelPremium && (
+        {!isTempMode && !isLocalProvider(selectedProvider) && isCurrentModelPremium && (
           <span className="rounded bg-primary/20 px-1 py-0.2 text-[8px] font-black uppercase tracking-wider text-primary border border-primary/30 shrink-0">
             PRO
           </span>
@@ -530,7 +563,7 @@ export default function MessageInput({
                                 <span className="truncate">{p.provider.charAt(0).toUpperCase() + p.provider.slice(1)}</span>
                                 {isLocal ? (
                                   <span className={`text-[7px] font-black uppercase px-1 py-0.2 rounded shrink-0 ${
-                                    isSelected ? 'bg-background/20 text-background' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                                    isSelected ? 'bg-background/20 text-background' : 'bg-yellow-400/10 text-yellow-400 border border-yellow-400/20'
                                   }`}>
                                     LOCAL
                                   </span>
@@ -623,9 +656,12 @@ export default function MessageInput({
                       {currentProviderData?.provider.toLowerCase() === "local" ? (
                         <div className="space-y-2.5 p-1">
                           <div className="flex items-center justify-between px-1">
-                            <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-400">
+                            <span className="text-[9px] font-bold uppercase tracking-widest text-yellow-400">
                               On-Device Models (Private)
                             </span>
+                          </div>
+                          <div className="rounded-input border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-[10.5px] leading-relaxed text-amber-200">
+                            <span className="font-bold text-amber-300">Lightweight models:</span> These run locally on your device, so answers won&apos;t be as accurate or capable as larger cloud models.
                           </div>
                           <DeviceCompatibility
                             capabilities={localModelsState.capabilities}
@@ -1101,6 +1137,21 @@ export default function MessageInput({
                   </div>
                 </div>
 
+                {/* Logged-out prompt to unlock more powerful cloud models */}
+                {!isAuthenticated && (
+                  <div className="border-t border-amber-500/20 bg-amber-500/[0.08] px-3 py-2 flex items-center justify-between gap-2 text-[10.5px] shrink-0">
+                    <span className="text-amber-200 leading-snug">
+                      To use more powerful models, please log in.
+                    </span>
+                    <a
+                      href="/login"
+                      className="shrink-0 rounded-input bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-background hover:bg-primaryHover transition-colors"
+                    >
+                      Log In
+                    </a>
+                  </div>
+                )}
+
                 {/* Model Data Retention & Privacy Policy Footer - only shown when collects_data is true */}
                 {(() => {
                   const policy = getModelPolicy(activeProvider, selectedModel, currentProviderData);
@@ -1138,6 +1189,69 @@ export default function MessageInput({
           provider={premiumModalData?.provider || ""}
           modelName={premiumModalData?.model || ""}
         />
+
+        {/* Inline status / highlight bar below chat box */}
+        {isLocalProvider(selectedProvider) && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-input border border-yellow-400/25 bg-yellow-400/[0.07] px-3 py-1.5 text-[10.5px] sm:text-[11px] text-yellow-200/90">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-yellow-400 shrink-0" />
+              <span>
+                <strong>On-device lightweight model</strong> — private &amp; offline, but answers won&apos;t be as accurate as larger cloud models.
+              </span>
+            </span>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {localMetrics && (localMetrics.tokensPerSec !== null || localMetrics.tokenCount > 0 || localMetrics.jsHeapMB !== null || localMetrics.estimatedVramMB !== null) && (
+                <div className="inline-flex items-center gap-1.5 font-mono text-[10px] text-yellow-300">
+                  {localMetrics.tokensPerSec !== null && (
+                    <span className="rounded border border-yellow-400/30 bg-yellow-400/10 px-1.5 py-0.5 font-bold">
+                      {localMetrics.tokensPerSec.toFixed(1)} tok/s
+                    </span>
+                  )}
+                  {localMetrics.tokenCount > 0 && (
+                    <span className="rounded border border-yellow-400/20 bg-elevated/60 px-1.5 py-0.5 text-textSecondary">
+                      {localMetrics.tokenCount} tok
+                    </span>
+                  )}
+                  {localMetrics.estimatedVramMB !== null && (
+                    <span
+                      className="rounded border border-yellow-400/20 bg-elevated/60 px-1.5 py-0.5 text-textSecondary"
+                      title="Approximate model VRAM requirement from manifest"
+                    >
+                      ~{localMetrics.estimatedVramMB} MB VRAM
+                    </span>
+                  )}
+                  {localMetrics.jsHeapMB !== null && (
+                    <span
+                      className="rounded border border-yellow-400/20 bg-elevated/60 px-1.5 py-0.5 text-textSecondary"
+                      title="Browser JS heap memory usage (Chromium)"
+                    >
+                      {localMetrics.jsHeapMB} MB heap
+                    </span>
+                  )}
+                </div>
+              )}
+              {!isAuthenticated && (
+                <a
+                  href="/login"
+                  className="shrink-0 font-bold text-primary hover:underline"
+                >
+                  Log in for stronger models
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+        {!isLocalProvider(selectedProvider) && !isAuthenticated && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-input border border-amber-500/25 bg-amber-500/[0.07] px-3 py-1.5 text-[10.5px] sm:text-[11px] text-amber-200">
+            <span>To use more powerful models, please log in.</span>
+            <a
+              href="/login"
+              className="shrink-0 rounded-input bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-background hover:bg-primaryHover transition-colors"
+            >
+              Log In
+            </a>
+          </div>
+        )}
 
         {/* Disclaimer / Data Policy Notice (shown on initial empty state before first message) */}
         {showDisclaimer && (() => {

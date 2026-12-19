@@ -84,6 +84,43 @@ export default function Chat() {
   const [isGuestLimitReached, setIsGuestLimitReached] = useState(false);
   const [showUpgradeFlyer, setShowUpgradeFlyer] = useState(false);
   const [showMcpNotification, setShowMcpNotification] = useState(false);
+  const [localMetrics, setLocalMetrics] = useState<{
+    tokensPerSec: number | null;
+    tokenCount: number;
+    jsHeapMB: number | null;
+    estimatedVramMB: number | null;
+  }>({
+    tokensPerSec: null,
+    tokenCount: 0,
+    jsHeapMB: null,
+    estimatedVramMB: null,
+  });
+
+  const readJsHeapMB = useCallback((): number | null => {
+    const perf = performance as Performance & { memory?: { usedJSHeapSize: number } };
+    if (perf?.memory && typeof perf.memory.usedJSHeapSize === "number") {
+      return Math.round(perf.memory.usedJSHeapSize / (1024 * 1024));
+    }
+    return null;
+  }, []);
+
+  // Keep memory / VRAM metrics updated while a local model is selected
+  useEffect(() => {
+    if (!isLocalProvider(selectedProvider) || !selectedModel) {
+      return;
+    }
+    const updateMemory = () => {
+      const manifest = getLocalRuntime().registry.getModel(selectedModel);
+      setLocalMetrics((prev) => ({
+        ...prev,
+        estimatedVramMB: manifest?.requirements.estimatedVramMB ?? null,
+        jsHeapMB: readJsHeapMB(),
+      }));
+    };
+    updateMemory();
+    const interval = setInterval(updateMemory, 2000);
+    return () => clearInterval(interval);
+  }, [selectedProvider, selectedModel, readJsHeapMB]);
 
   useEffect(() => {
     // Detect first-load and pop open notification after delay
@@ -548,17 +585,30 @@ export default function Chat() {
       try {
         const runtime = getLocalRuntime();
         const executor = new LocalChatExecutor(runtime, selectedModel);
+        const manifest = runtime.registry.getModel(selectedModel);
+        const startedAt = performance.now();
         let accumulated = "";
+        let streamedChunks = 0;
         let lastUsage: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number } | undefined;
 
         for await (const chunk of executor.execute(contextMessages, { signal: controller.signal })) {
           if (controller.signal.aborted) break;
           if (chunk.text) {
             accumulated += chunk.text;
+            streamedChunks += 1;
           }
           if (chunk.usage) {
             lastUsage = chunk.usage;
           }
+          const elapsedSec = Math.max((performance.now() - startedAt) / 1000, 0.05);
+          const completionTokens = lastUsage?.completion_tokens ?? streamedChunks;
+          const totalTokens = lastUsage?.total_tokens ?? completionTokens;
+          setLocalMetrics({
+            tokensPerSec: completionTokens / elapsedSec,
+            tokenCount: totalTokens,
+            jsHeapMB: readJsHeapMB(),
+            estimatedVramMB: manifest?.requirements.estimatedVramMB ?? null,
+          });
           setActiveMessages((m) =>
             m.map((msg) =>
               msg.id === assistantMsgId
@@ -1143,7 +1193,10 @@ export default function Chat() {
 
   return (
     <PageTransition>
-      <div className="flex h-screen h-[100dvh] min-h-0 overflow-hidden bg-background">
+      <div
+        data-local-ai={isLocalProvider(selectedProvider) ? "true" : undefined}
+        className="flex h-screen h-[100dvh] min-h-0 overflow-hidden bg-background transition-colors duration-300"
+      >
         <Sidebar
           activeNav="chat"
           onNewChat={handleNewChat}
@@ -1208,6 +1261,8 @@ export default function Chat() {
                       selectedModel={selectedModel}
                       onModelChange={handleModelChange}
                       isTempMode={isTempMode}
+                      isAuthenticated={isAuthenticated}
+                      localMetrics={localMetrics}
                     />
                   </div>
                 </motion.div>
@@ -1282,6 +1337,8 @@ export default function Chat() {
                         selectedModel={selectedModel}
                         onModelChange={handleModelChange}
                         isTempMode={isTempMode}
+                        isAuthenticated={isAuthenticated}
+                        localMetrics={localMetrics}
                         showDisclaimer={true}
                       />
                     )}
@@ -1351,6 +1408,8 @@ export default function Chat() {
                         selectedModel={selectedModel}
                         onModelChange={handleModelChange}
                         isTempMode={isTempMode}
+                        isAuthenticated={isAuthenticated}
+                        localMetrics={localMetrics}
                       />
                     )}
                   </div>

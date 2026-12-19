@@ -10,6 +10,12 @@
     --color-primary-hover: 199 240 0;
   }
 
+  /* Scoped yellow accent theme when chatting with an on-device local model */
+  [data-local-ai="true"] {
+    --color-primary: 250 204 21;
+    --color-primary-hover: 234 179 8;
+  }
+
   html {
     @apply antialiased font-sans;
   }

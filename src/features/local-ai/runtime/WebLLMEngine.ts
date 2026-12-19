@@ -109,13 +109,29 @@ export class WebLLMEngine implements InferenceEngine {
 
     this.interrupted = false;
 
+    const normalizedMessages =
+      messages[0]?.role === "system"
+        ? messages
+        : [
+            {
+              role: "system" as const,
+              content:
+                "You are a helpful, concise AI assistant. Answer the user's question directly without repeating yourself.",
+            },
+            ...messages,
+          ];
+
     const stream = await this.engine.chat.completions.create({
-      messages: messages.map((m) => ({ role: m.role, content: m.content })),
+      messages: normalizedMessages.map((m) => ({ role: m.role, content: m.content })),
       stream: true,
       stream_options: { include_usage: true },
-      temperature: options?.temperature ?? 0.7,
+      temperature: options?.temperature ?? 0.5,
       top_p: options?.topP ?? 0.9,
       max_tokens: options?.maxTokens ?? 512,
+      // Mild repetition penalty prevents degenerate loops without suppressing repeated code tokens
+      frequency_penalty: options?.frequencyPenalty ?? 0.1,
+      presence_penalty: options?.presencePenalty ?? 0.0,
+      repetition_penalty: options?.repetitionPenalty ?? 1.05,
     });
 
     for await (const chunk of stream) {
