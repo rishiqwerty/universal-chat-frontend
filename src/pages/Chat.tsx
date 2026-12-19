@@ -84,6 +84,7 @@ export default function Chat() {
   const [isGuestLimitReached, setIsGuestLimitReached] = useState(false);
   const [showUpgradeFlyer, setShowUpgradeFlyer] = useState(false);
   const [showMcpNotification, setShowMcpNotification] = useState(false);
+  const [showLocalAiBanner, setShowLocalAiBanner] = useState(false);
   const [localMetrics, setLocalMetrics] = useState<{
     tokensPerSec: number | null;
     tokenCount: number;
@@ -123,7 +124,15 @@ export default function Chat() {
   }, [selectedProvider, selectedModel, readJsHeapMB]);
 
   useEffect(() => {
-    // Detect first-load and pop open notification after delay
+    // Prioritize On-Device AI announcement banner before MCP banner so they never overlap
+    const hasSeenLocal = localStorage.getItem("hasSeenLocalAiBanner") === "true";
+    if (!hasSeenLocal) {
+      const timer = setTimeout(() => {
+        setShowLocalAiBanner(true);
+      }, 2500);
+      return () => clearTimeout(timer);
+    }
+
     const hasSeen = localStorage.getItem("hasSeenMcpNotification") === "true";
     if (!hasSeen) {
       const timer = setTimeout(() => {
@@ -132,6 +141,11 @@ export default function Chat() {
       return () => clearTimeout(timer);
     }
   }, []);
+
+  const dismissLocalAiBanner = () => {
+    localStorage.setItem("hasSeenLocalAiBanner", "true");
+    setShowLocalAiBanner(false);
+  };
 
   const dismissMcpNotification = () => {
     localStorage.setItem("hasSeenMcpNotification", "true");
@@ -1195,8 +1209,14 @@ export default function Chat() {
     <PageTransition>
       <div
         data-local-ai={isLocalProvider(selectedProvider) ? "true" : undefined}
-        className="flex h-screen h-[100dvh] min-h-0 overflow-hidden bg-background transition-colors duration-300"
+        className="relative flex h-screen h-[100dvh] min-h-0 overflow-hidden bg-background transition-colors duration-300"
       >
+        {isLocalProvider(selectedProvider) && (
+          <div
+            aria-hidden="true"
+            className="ondevice-flame-glow pointer-events-none absolute inset-0 z-[1]"
+          />
+        )}
         <Sidebar
           activeNav="chat"
           onNewChat={handleNewChat}
@@ -1284,6 +1304,7 @@ export default function Chat() {
                     setDraft(promptText);
                     setTimeout(() => messageInputRef.current?.focus(), 60);
                   }}
+                  onTryLocalAi={() => messageInputRef.current?.openPicker()}
                 />
                 <motion.div
                   layoutId="chat-input-container"
@@ -1454,6 +1475,58 @@ export default function Chat() {
             localStorage.setItem("lastSeenUpgradeFlyer", Date.now().toString());
           }}
         />
+
+        {/* On-Device AI Announcement Banner */}
+        <AnimatePresence>
+          {showLocalAiBanner && (
+            <motion.div
+              initial={{ opacity: 0, y: 50, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 300, damping: 25 }}
+              className="fixed bottom-6 right-6 z-50 max-w-sm w-[calc(100vw-3rem)] rounded-card bg-surface/95 backdrop-blur-md p-5 shadow-2xl border border-yellow-400/35 ring-1 ring-black/5"
+            >
+              <div className="flex gap-3">
+                <div className="relative shrink-0 flex h-9 w-9 items-center justify-center rounded-input bg-yellow-400/10 border border-yellow-400/30 text-yellow-400">
+                  <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-yellow-400 animate-ping" />
+                  <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-yellow-400" />
+                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                </div>
+
+                <div className="flex-1">
+                  <h4 className="text-sm font-black text-textPrimary font-headline tracking-wide uppercase">
+                    On-Device AI Is Now Live!
+                  </h4>
+                  <p className="text-xs text-textSecondary mt-1 leading-relaxed">
+                    Download lightweight AI models and chat privately offline in your browser—available in both regular and Temporary Chat.
+                  </p>
+
+                  <div className="mt-4 flex items-center justify-between gap-3 pt-3 border-t border-border/10">
+                    <button
+                      type="button"
+                      onClick={dismissLocalAiBanner}
+                      className="text-xs font-bold text-textMuted hover:text-textPrimary transition-all uppercase tracking-wider"
+                    >
+                      Dismiss
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        dismissLocalAiBanner();
+                        messageInputRef.current?.openPicker();
+                      }}
+                      className="px-3.5 py-1.5 rounded-input bg-yellow-400 text-black hover:bg-yellow-300 text-xs font-black uppercase tracking-wider font-headline shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
+                    >
+                      Try It Now
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* MCP Support Notification Banner */}
         <AnimatePresence>
